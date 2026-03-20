@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>浮光書店卡片設計 - 懸浮特效版</title>
+<style>
+  /* 基礎與背景設定 */
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #f47920; /* 背景橘色 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+  }
+
+  /* 卡片主體 */
+  .card {
+    background-color: #ffffff;
+    width: 360px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    position: relative;
+    overflow: hidden; 
+    
+    /* ===== 新增：設定動畫的平滑過渡時間 ===== */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  /* ===== 新增：滑鼠懸浮時往上提的效果 ===== */
+  .card:hover {
+    transform: translateY(-12px); /* Y軸往上移動 12px */
+    box-shadow: 0 20px 30px rgba(0, 0, 0, 0.25); /* 陰影加大加深，增加立體浮空感 */
+  }
+
+  /* 圖片區塊容器 */
+  .image-container {
+    position: relative;
+    height: 240px;
+    width: 100%;
+  }
+
+  /* 書店圖片 */
+  .image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* 圖片下方的黑色漸層 (讓文字更清晰) */
+  .gradient-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  }
+
+  /* 右上角的橘色長方形書籤裝飾 */
+  .bookmark {
+    position: absolute;
+    top: 0;
+    right: 20px;
+    width: 24px;
+    height: 50px;
+    background-color: #f47920;
+  }
+
+  /* 書店名稱文字 */
+  .card-title {
+    position: absolute;
+    bottom: 15px;
+    left: 20px;
+    color: #ffffff;
+    margin: 0;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .card-title span {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 14px;
+    letter-spacing: 0;
+  }
+
+  /* 圖片與內文交界的橘色圓形裝飾 */
+  .circle-badge {
+    position: absolute;
+    bottom: -25px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background-color: #f47920;
+    border-radius: 50%;
+    z-index: 2;
+  }
+
+  /* 下方資訊區塊 */
+  .info-content {
+    padding: 35px 25px 25px 25px;
+    background-color: #ffffff;
+  }
+
+  /* 資訊文字行 */
+  .info-item {
+    margin: 0 0 15px 0;
+    font-size: 14px;
+    color: #333333;
+    line-height: 1.5;
+    display: flex;
+  }
+
+  .info-item strong {
+    font-weight: bold;
+    white-space: nowrap;
+    margin-right: 5px;
+  }
+
+  /* 按鈕區塊 */
+  .action-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 25px;
+  }
+
+  /* 共用按鈕樣式 */
+  .btn {
+    flex: 1;
+    padding: 10px 0;
+    text-align: center;
+    font-size: 14px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+    cursor: pointer;
+    box-sizing: border-box;
+  }
+
+  .btn:hover {
+    opacity: 0.8;
+  }
+
+  /* 橘色主按鈕 */
+  .btn-primary {
+    background-color: #f47920;
+    color: #ffffff;
+    border: none;
+  }
+
+  /* 白色副按鈕 */
+  .btn-secondary {
+    background-color: #ffffff;
+    color: #333333;
+    border: 1px solid #333333;
+  }
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="image-container">
+      <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="浮光書店內部">
+      <div class="gradient-overlay"></div>
+      <div class="bookmark"></div>
+      <h2 class="card-title">浮光書店 <span>IlluminationBooks</span></h2>
+      <div class="circle-badge"></div>
+    </div>
+
+    <div class="info-content">
+      <div class="info-item">
+        <strong>地址：</strong> 號 2 樓, No. 16赤峰街47巷大同區台北市103
+      </div>
+      <div class="info-item">
+        <strong>電話：</strong> 02 2550 7288
+      </div>
+      <div class="info-item">
+        <strong>開放時間：</strong> 今日正常營業 · 14:00–21:30
+      </div>
+
+      <div class="action-buttons">
+        <a href="#" class="btn btn-primary">前往網站</a>
+        <a href="#" class="btn btn-secondary">更多訊息</a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
